@@ -1,0 +1,33 @@
+name: enterprise
+topology:
+  defaults:
+    kind: frr
+    image: quay.io/frrouting/frr:containerlab-10.7.1
+  nodes:
+    branch:
+      startup-config: configs/branch.conf
+      daemons:
+        - ospfd
+    core:
+      startup-config: configs/core.conf
+      daemons:
+        - ospfd
+    edge:
+      startup-config: configs/edge.conf
+      daemons:
+        - ospfd
+        - bgpd
+    isp1:
+      startup-config: configs/isp1.conf
+      daemons:
+        - bgpd
+    isp2:
+      startup-config: configs/isp2.conf
+      daemons:
+        - bgpd
+  links:
+    - endpoints: ["branch:eth1", "edge:eth1"]
+    - endpoints: ["branch:eth2", "core:eth1"]
+    - endpoints: ["core:eth2", "edge:eth2"]
+    - endpoints: ["edge:eth3", "isp1:eth1"]
+    - endpoints: ["edge:eth4", "isp2:eth1"]

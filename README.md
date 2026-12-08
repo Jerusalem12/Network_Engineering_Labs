@@ -2,6 +2,10 @@
 
 A Python networking portfolio project extending an original data communications exercise into a reproducible TCP application and performance diagnostics lab.
 
+## Additional networking project
+
+[Enterprise Routing Lab — OSPF & BGP](enterprise-routing-lab/README.md): five virtual routers, dynamic routing, dual ISP policy and failover validation.
+
 ## Architecture
 
 ```mermaid
